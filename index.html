@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sulthon Ilmiawan | Remote Video Editor</title>
+<meta name="description" content="Freelance video editor specialising in corporate brand films, social media content, documentary and podcast video. Remote-first, async workflow. Serving UK and EU clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F3EE;
+    --bg-card: #FAFAF8;
+    --text: #1A1917;
+    --text-muted: #7A7772;
+    --text-light: #B0ADA8;
+    --accent: #C4704F;
+    --accent-light: #F0E8E3;
+    --border: rgba(26,25,23,0.1);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(245,243,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(196,112,79,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.4s;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    max-width: 480px;
+    margin-top: 2rem;
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.6s;
+  }
+
+  .hero-niches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.75s;
+  }
+
+  .niche-pill {
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    background: transparent;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 2rem;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .btn-primary .arrow { transition: transform 0.2s; }
+  .btn-primary:hover .arrow { transform: translateY(3px); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 1.1s;
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: var(--text-light);
+  }
+
+  .scroll-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 6rem 4rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-num {
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-light);
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 300;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* WORK SECTION */
+  .work-section { background: var(--bg); }
+
+  .work-featured {
+    margin-bottom: 1.5rem;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .work-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(26,25,23,0.08);
+  }
+
+  .embed-wrapper {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #1A1917;
+    overflow: hidden;
+  }
+
+  .embed-wrapper.vertical {
+    padding-bottom: 75%;
+  }
+
+  .embed-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  .embed-placeholder {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: #1A1917;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .embed-placeholder .play-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .embed-placeholder .play-icon::after {
+    content: '';
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 7px 0 7px 12px;
+    border-color: transparent transparent transparent rgba(255,255,255,0.5);
+    margin-left: 3px;
+  }
+
+  .work-info {
+    padding: 1.25rem 1.5rem 1.5rem;
+  }
+
+  .work-niche {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+
+  .work-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 0.3rem;
+  }
+
+  .work-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .work-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .meta-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    color: var(--text-light);
+    padding: 0.2rem 0.6rem;
+    background: var(--accent-light);
+    border-radius: 2px;
+  }
+
+  /* PROCESS */
+  .process-section {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .process-section .section-title { color: var(--bg); }
+  .process-section .section-num { color: rgba(245,243,238,0.3); }
+  .process-section .section-line { background: rgba(245,243,238,0.1); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .process-step { }
+
+  .step-number {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(245,243,238,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .step-name {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-desc {
+    font-size: 0.9rem;
+    color: rgba(245,243,238,0.6);
+    line-height: 1.8;
+  }
+
+  .process-tools {
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(245,243,238,0.1);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .tools-label {
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.3);
+    margin-right: 0.5rem;
+  }
+
+  .tool-tag {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.85rem;
+    border: 1px solid rgba(245,243,238,0.15);
+    border-radius: 100px;
+    color: rgba(245,243,238,0.5);
+  }
+
+  .turnaround-bar {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+
+  .turnaround-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .turnaround-type {
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,243,238,0.3);
+  }
+
+  .turnaround-time {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 300;
+    color: var(--bg);
+  }
+
+  /* ABOUT */
+  .about-section { background: var(--bg); }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-left { }
+
+  .about-name {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .about-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about-detail-row {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+  }
+
+  .detail-key {
+    color: var(--text-light);
+    min-width: 80px;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 0.1rem;
+  }
+
+  .detail-val { color: var(--text-muted); }
+
+  .about-right { }
+
+  .about-bio {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  .about-bio em { font-style: italic; color: var(--accent); }
+
+  .about-body {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.85;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--accent-light);
+    border-top: 1px solid rgba(196,112,79,0.15);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .contact-left { }
+
+  .contact-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-headline em { font-style: italic; color: var(--accent); }
+
+  .contact-subtext {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-direct {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .contact-link-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+  }
+
+  .contact-link-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    min-width: 60px;
+  }
+
+  .contact-link-val {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .contact-link-val:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* FORM */
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .form-label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+    font-weight: 300;
+    color: var(--text);
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { resize: vertical; min-height: 120px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--text);
+    color: var(--bg);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.2s;
+    align-self: flex-start;
+  }
+
+  .btn-submit:hover { background: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 4rem;
+    background: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-name {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-style: italic;
+    color: rgba(245,243,238,0.4);
+  }
+
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(245,243,238,0.2);
+    letter-spacing: 0.06em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .hero-scroll { left: 1.5rem; }
+    .work-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; gap: 2rem; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sulthon Ilmiawan</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Remote Video Editor — Available for hire</p>
+  <h1 class="hero-name">Sulthon<br><em>Ilmiawan</em></h1>
+  <p class="hero-desc">
+    I edit video for brands, creators, and studios — remotely, reliably, and on time. Specialising in corporate film, social content, documentary, and podcast video.
+  </p>
+  <div class="hero-niches">
+    <span class="niche-pill">Corporate · Brand Film</span>
+    <span class="niche-pill">Social Media Content</span>
+    <span class="niche-pill">Documentary</span>
+    <span class="niche-pill">Podcast Video</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">
+      View My Work <span class="arrow">↓</span>
+    </a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" class="work-section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Selected Work</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- FEATURED: Corporate -->
+  <div class="work-featured reveal">
+    <div class="work-card">
+      <div class="embed-wrapper">
+        <!-- REPLACE: Paste your YouTube embed URL below -->
+        <!-- Example: src="https://www.youtube.com/embed/YOUR_VIDEO_ID" -->
+        <div class="embed-placeholder">
+          <div class="play-icon"></div>
+          <span>Replace with your YouTube embed<br>Corporate Brand Film</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-niche">Corporate · Brand Film</p>
+        <h3 class="work-title">Brand Film — [Client Name]</h3>
+        <p class="work-role">Sole editor · Color grade in DaVinci Resolve · Motion titles in After Effects</p>
+        <div class="work-meta">
+          <span class="meta-tag">5-day delivery</span>
+          <span class="meta-tag">YouTube</span>
+          <span class="meta-tag">Remote</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN: Social + Documentary -->
+  <div class="work-grid reveal">
+    <div class="work-card">
+      <div class="embed-wrapper vertical">
+        <!-- REPLACE: Paste your TikTok embed URL below -->
+        <!-- Example: src="https://www.tiktok.com/embed/YOUR_VIDEO_ID" -->
+        <div class="embed-placeholder">
+          <div class="play-icon"></div>
+          <span>Replace with your TikTok embed<br>Social Media Content</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-niche">Social Media Content</p>
+        <h3 class="work-title">Social Campaign — [Client Name]</h3>
+        <p class="work-role">Edit · Captions · Sound design · Vertical format delivery</p>
+        <div class="work-meta">
+          <span class="meta-tag">48hr turnaround</span>
+          <span class="meta-tag">TikTok</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="embed-wrapper">
+        <!-- REPLACE: Paste your YouTube embed URL below -->
+        <div class="embed-placeholder">
+          <div class="play-icon"></div>
+          <span>Replace with your YouTube embed<br>Documentary</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-niche">Documentary</p>
+        <h3 class="work-title">Short Documentary — [Client Name]</h3>
+        <p class="work-role">Sole editor · Narrative structure · Color grade · Audio mix</p>
+        <div class="work-meta">
+          <span class="meta-tag">7-day delivery</span>
+          <span class="meta-tag">YouTube</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOURTH: Podcast -->
+  <div class="work-featured reveal">
+    <div class="work-card">
+      <div class="embed-wrapper">
+        <!-- REPLACE: Paste your YouTube embed URL below -->
+        <div class="embed-placeholder">
+          <div class="play-icon"></div>
+          <span>Replace with your YouTube embed<br>Podcast Video</span>
+        </div>
+      </div>
+      <div class="work-info">
+        <p class="work-niche">Podcast Video</p>
+        <h3 class="work-title">Podcast Series — [Client Name]</h3>
+        <p class="work-role">Multi-cam edit · Lower thirds · Chapter markers · Clip extraction for social</p>
+        <div class="work-meta">
+          <span class="meta-tag">72hr turnaround</span>
+          <span class="meta-tag">YouTube</span>
+          <span class="meta-tag">Ongoing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="process-section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2 class="section-title">How I Work</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-number">01</div>
+      <p class="step-name">Brief</p>
+      <p class="step-desc">You share your assets, brief, and references via Google Drive or WeTransfer. I review everything and confirm timeline before starting.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">02</div>
+      <p class="step-name">Edit</p>
+      <p class="step-desc">I cut in Premiere Pro or DaVinci Resolve and share a draft for your review. Feedback is async — no calls required unless you prefer them.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-number">03</div>
+      <p class="step-name">Deliver</p>
+      <p class="step-desc">Revisions handled via timestamped comments. Final export delivered in your preferred format, optimised for your platform.</p>
+    </div>
+  </div>
+
+  <div class="process-tools reveal">
+    <span class="tools-label">Tools</span>
+    <span class="tool-tag">Premiere Pro</span>
+    <span class="tool-tag">DaVinci Resolve</span>
+    <span class="tool-tag">After Effects</span>
+    <span class="tool-tag">Frame.io</span>
+    <span class="tool-tag">Google Drive</span>
+    <span class="tool-tag">Notion</span>
+  </div>
+
+  <div class="turnaround-bar reveal">
+    <div class="turnaround-item">
+      <span class="turnaround-type">Social Cuts</span>
+      <span class="turnaround-time">48 – 72 hrs</span>
+    </div>
+    <div class="turnaround-item">
+      <span class="turnaround-type">Brand Film</span>
+      <span class="turnaround-time">5 – 7 days</span>
+    </div>
+    <div class="turnaround-item">
+      <span class="turnaround-type">Long-form</span>
+      <span class="turnaround-time">7 – 10 days</span>
+    </div>
+    <div class="turnaround-item">
+      <span class="turnaround-type">Timezone</span>
+      <span class="turnaround-time">UTC +7 → UK / EU</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2 class="section-title">About</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <p class="about-name">Sulthon<br>Ilmiawan</p>
+      <div class="about-details">
+        <div class="about-detail-row">
+          <span class="detail-key">Based</span>
+          <span class="detail-val">Indonesia (UTC +7)</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="detail-key">Available</span>
+          <span class="detail-val">Remote worldwide</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="detail-key">Education</span>
+          <span class="detail-val">MSc Film Studies, University of Edinburgh</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="detail-key">Experience</span>
+          <span class="detail-val">8+ years in production & post</span>
+        </div>
+        <div class="about-detail-row">
+          <span class="detail-key">Markets</span>
+          <span class="detail-val">UK, Europe, Southeast Asia</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-right reveal">
+      <p class="about-bio">
+        Eight years across corporate brand films, healthcare communications, social-first content, and <em>documentary</em> — always in the edit.
+      </p>
+      <p class="about-body">
+        I hold an MSc in Film Studies from the University of Edinburgh and have spent the better part of a decade working across production and post — managing teams, building workflows, and cutting everything from 6-second social clips to long-form documentary pieces.<br><br>
+        I work remotely across UK and European time zones. My approach is async-first: clear communication, no bottlenecks, and delivery that doesn't need babysitting. If you need someone who treats your deadline like their own — let's talk.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Get in Touch</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="contact-inner">
+    <div class="contact-left reveal">
+      <h3 class="contact-headline">Let's work<br><em>together.</em></h3>
+      <p class="contact-subtext">
+        Available for remote freelance projects, ongoing retainers, and part-time remote roles. Response within 24 hours.
+      </p>
+      <div class="contact-direct">
+        <div class="contact-link-row">
+          <span class="contact-link-label">Email</span>
+          <!-- REPLACE: your@email.com -->
+          <a href="mailto:your@email.com" class="contact-link-val">your@email.com</a>
+        </div>
+        <div class="contact-link-row">
+          <span class="contact-link-label">LinkedIn</span>
+          <!-- REPLACE: your LinkedIn URL -->
+          <a href="https://linkedin.com/in/yourprofile" target="_blank" class="contact-link-val">linkedin.com/in/yourprofile</a>
+        </div>
+        <div class="contact-link-row">
+          <span class="contact-link-label">Timezone</span>
+          <span style="font-size:0.82rem; color: var(--text-muted);">UTC +7 · Available 9am–6pm WIB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <!-- NOTE: This form is for visual reference only.
+           In Google Sites: use Google Forms embed instead.
+           In WordPress: replace with WPForms Lite shortcode. -->
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Name</label>
+            <input type="text" class="form-input" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" placeholder="your@email.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Project Type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select a type</option>
+            <option>Corporate / Brand Film</option>
+            <option>Social Media Content</option>
+            <option>Documentary</option>
+            <option>Podcast Video</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message</label>
+          <textarea class="form-textarea" placeholder="Tell me about your project — timeline, deliverables, and any references help."></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Sulthon Ilmiawan</span>
+  <span class="footer-copy">© 2025 · Remote Video Editor · Indonesia</span>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
